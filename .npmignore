@@ -1,0 +1,38 @@
+# Source code and assets
+src/
+public/
+index.html
+
+# Configuration files
+vite.config.ts
+tsconfig.json
+tsconfig.app.json
+tsconfig.node.json
+eslint.config.js
+components.json
+postcss.config.js
+tailwind.config.js
+
+# Dependencies and lockfiles
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Testing and CI/CD
+.github/
+.husky/
+tests/
+__tests__/
+*.test.*
+*.spec.*
+
+# Environment variables
+.env
+.env.*
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+*.log

@@ -1,4 +1,4 @@
-# math-editor
+# hasancode-math-editor
 
 A powerful, rich-text math editor component for React built on top of Tiptap, Shadcn UI, and Tailwind CSS. It provides a beautiful interface for writing both standard rich text and advanced mathematical equations (LaTeX) with live previews.
 
@@ -17,15 +17,19 @@ A powerful, rich-text math editor component for React built on top of Tiptap, Sh
 Install the package via npm, yarn, or pnpm:
 
 ```bash
-npm install math-editor
+npm install hasancode-math-editor
 ```
+
 or
+
 ```bash
-yarn add math-editor
+yarn add hasancode-math-editor
 ```
+
 or
+
 ```bash
-pnpm add math-editor
+pnpm add hasancode-math-editor
 ```
 
 ### Peer Dependencies
@@ -42,24 +46,26 @@ Here is a basic example of how to integrate `math-editor` into your React applic
 
 ```tsx
 import { useState } from "react";
-import { Editor } from "math-editor";
+import { Editor } from "hasancode-math-editor";
 
 // Important: Import the package styles for the UI and Tailwind classes to work
-import "math-editor/style.css";
+import "hasancode-math-editor/style.css";
 
 function App() {
-  const [content, setContent] = useState("<p>Welcome to the math editor!</p>");
+    const [content, setContent] = useState(
+        "<p>Welcome to the math editor!</p>",
+    );
 
-  return (
-    <div className="max-w-4xl mx-auto py-8">
-      <Editor content={content} setContent={setContent} />
-      
-      <div className="mt-8 p-4 bg-gray-50 rounded-md border">
-        <h3 className="font-semibold mb-2">HTML Output:</h3>
-        <code>{content}</code>
-      </div>
-    </div>
-  );
+    return (
+        <div className="max-w-4xl mx-auto py-8">
+            <Editor content={content} setContent={setContent} />
+
+            <div className="mt-8 p-4 bg-gray-50 rounded-md border">
+                <h3 className="font-semibold mb-2">HTML Output:</h3>
+                <code>{content}</code>
+            </div>
+        </div>
+    );
 }
 
 export default App;
@@ -69,10 +75,10 @@ export default App;
 
 ### `<Editor />` Props
 
-| Prop         | Type                                      | Required | Description                                                               |
-|--------------|-------------------------------------------|----------|---------------------------------------------------------------------------|
-| `content`    | `string`                                  | Yes      | The initial HTML content to be loaded into the editor.                    |
-| `setContent` | `(content: string) => void`               | Yes      | Callback fired whenever the editor content changes. Receives HTML string. |
+| Prop         | Type                        | Required | Description                                                               |
+| ------------ | --------------------------- | -------- | ------------------------------------------------------------------------- |
+| `content`    | `string`                    | Yes      | The initial HTML content to be loaded into the editor.                    |
+| `setContent` | `(content: string) => void` | Yes      | Callback fired whenever the editor content changes. Receives HTML string. |
 
 ## License
 
