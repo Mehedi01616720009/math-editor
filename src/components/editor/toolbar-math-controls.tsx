@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import React, { useState, useCallback, useEffect, useRef } from "react";
+import { type SyntheticEvent, useState, useCallback, useEffect, useRef } from "react";
 import { Editor } from "@tiptap/react";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,7 +29,7 @@ export function ToolbarMathControls({ editor, editorId }: Props) {
     const [, setCursorPosition] = useState<number | null>(null);
 
     const handleCursorUpdate = (
-        e: React.SyntheticEvent<HTMLTextAreaElement>,
+        e: SyntheticEvent<HTMLTextAreaElement>,
     ) => {
         setCursorPosition(e.currentTarget.selectionStart);
     };
