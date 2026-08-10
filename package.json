@@ -1,7 +1,7 @@
 {
     "name": "hasancode-math-editor",
     "private": false,
-    "version": "1.0.1",
+    "version": "1.0.4",
     "type": "module",
     "main": "dist/math-editor.umd.js",
     "module": "dist/math-editor.es.js",
