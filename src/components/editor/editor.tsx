@@ -4,8 +4,6 @@
 import { useEffect, useId } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import Underline from "@tiptap/extension-underline";
-import Link from "@tiptap/extension-link";
 import TextAlign from "@tiptap/extension-text-align";
 import Typography from "@tiptap/extension-typography";
 import Subscript from "@tiptap/extension-subscript";
@@ -20,6 +18,7 @@ import "katex/dist/katex.min.css";
 import { Mathematics, migrateMathStrings } from "@tiptap/extension-mathematics";
 import Highlight from "@tiptap/extension-highlight";
 import { cn } from "@/lib/utils";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toolbar } from "./toolbar";
 
 export default function Editor({
@@ -35,7 +34,12 @@ export default function Editor({
 
     const editor = useEditor({
         extensions: [
-            StarterKit.configure({}),
+            StarterKit.configure({
+                // Link and Underline are already bundled in StarterKit v3;
+                // configure them here instead of adding them separately.
+                link: { openOnClick: false },
+                underline: {},
+            }),
             Mathematics.configure({
                 inlineOptions: {
                     onClick: (node: any, pos: number) => {
@@ -52,13 +56,9 @@ export default function Editor({
             }),
 
             Highlight.configure({ multicolor: true }),
-            Underline,
             Image.configure({
                 inline: true,
                 allowBase64: true,
-            }),
-            Link.configure({
-                openOnClick: false,
             }),
             TextAlign.configure({
                 types: ["heading", "paragraph"],
@@ -109,18 +109,20 @@ export default function Editor({
     }
 
     return (
-        <div className="flex flex-col h-full bg-background shadow rounded-lg overflow-hidden border">
-            <Toolbar editor={editor} editorId={editorId} />
+        <TooltipProvider>
+            <div className="flex flex-col h-full bg-background shadow rounded-lg overflow-hidden border">
+                <Toolbar editor={editor} editorId={editorId} />
 
-            {/* Editor Area */}
-            <div
-                className={cn(
-                    "flex-1 overflow-y-auto min-h-37.5",
-                    editorAreaClassName,
-                )}
-            >
-                <EditorContent editor={editor} className="h-full" />
+                {/* Editor Area */}
+                <div
+                    className={cn(
+                        "flex-1 overflow-y-auto min-h-37.5",
+                        editorAreaClassName,
+                    )}
+                >
+                    <EditorContent editor={editor} className="h-full" />
+                </div>
             </div>
-        </div>
+        </TooltipProvider>
     );
 }
